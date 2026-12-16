@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DJ Jewellery — Coming Soon</title>
+    <meta name="description" content="DJ Jewellery — Timeless craftsmanship and modern luxury. Stay tuned for our upcoming collection.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond (Serif), Alex Brush (Calligraphy Script), Montserrat (Editorial Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        script: ['"Alex Brush"', 'cursive'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    },
+                    colors: {
+                        champagne: {
+                            light: '#F7F1EB',
+                            base: '#E2C9B6',
+                            warm: '#D4B59E',
+                            gold: '#C8A986',
+                            deep: '#8C6D53',
+                        }
+                    },
+                    animation: {
+                        'ken-burns': 'kenBurns 26s ease-in-out infinite alternate',
+                        'fade-up': 'fadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+                        'fade-up-delay-1': 'fadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards',
+                        'fade-up-delay-2': 'fadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards',
+                        'fade-up-delay-3': 'fadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.7s forwards',
+                    },
+                    keyframes: {
+                        kenBurns: {
+                            '0%': { transform: 'scale(1.0) translate(0%, 0%)' },
+                            '100%': { transform: 'scale(1.08) translate(-1.5%, -1%)' },
+                        },
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(18px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for Typography Lockup & Soft-Focus Aesthetics -->
+    <style>
+        /* Base smooth rendering */
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background-color: #D4B59E;
+            color: #FFFFFF;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Editorial Soft-Focus Background Layering */
+        .bg-editorial-fallback {
+            background: 
+                radial-gradient(circle at 68% 35%, rgba(247, 232, 220, 0.85) 0%, rgba(212, 181, 158, 0.65) 42%, rgba(173, 137, 111, 0.92) 100%),
+                linear-gradient(135deg, #E2C9B6 0%, #C8A58B 50%, #B38E73 100%);
+        }
+
+        /* Subtle vignette to ensure crisp white typography legibility on all screens */
+        .editorial-vignette {
+            background: radial-gradient(
+                circle at 50% 48%,
+                rgba(110, 82, 62, 0.22) 0%,
+                rgba(86, 62, 46, 0.44) 100%
+            );
+        }
+
+        /* Hero Lockup: "SOON" + Overlapping Cursive "Coming" */
+        .lockup-wrapper {
+            position: relative;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+        }
+
+        .soon-text {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 400;
+            line-height: 0.85;
+            letter-spacing: 0.04em;
+            text-shadow: 0 4px 28px rgba(92, 66, 48, 0.18);
+        }
+
+        .coming-script {
+            font-family: 'Alex Brush', cursive;
+            font-weight: 400;
+            line-height: 1;
+            transform: rotate(-5deg);
+            text-shadow: 0 4px 22px rgba(92, 66, 48, 0.28);
+            /* Positioned to gracefully overlap the lower center/left of "SOON" */
+            margin-top: -0.34em;
+            margin-left: -0.18em;
+        }
+
+        /* Frosted Champagne Glass Input & Buttons */
+        .glass-pill {
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 8px 32px rgba(84, 59, 41, 0.12);
+        }
+
+        .glass-pill:focus-within {
+            background: rgba(255, 255, 255, 0.22);
+            border-color: rgba(255, 255, 255, 0.7);
+            box-shadow: 0 10px 36px rgba(84, 59, 41, 0.18);
+        }
+
+        /* Initial opacity for animated entrance elements */
+        .reveal {
+            opacity: 0;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen w-full flex flex-col justify-between selection:bg-white/30 selection:text-white">
+
+    <!-- FULL-VIEWPORT EDITORIAL BACKGROUND -->
+    <div class="fixed inset-0 z-0 overflow-hidden bg-editorial-fallback pointer-events-none">
+        <!-- High-resolution soft-focus warm jewelry & hands editorial photo with graceful fallback -->
+        <img 
+            src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=2000&q=85" 
+            alt="Minimalist luxury gold ring on warm skin tone"
+            onerror="this.style.display='none'"
+            class="w-full h-full object-cover object-center opacity-85 blur-[2px] scale-105 animate-ken-burns mix-blend-normal"
+        />
+        <!-- Warm Champagne Silk Overlay & Soft Vignette -->
+        <div class="absolute inset-0 bg-[#D4B59E]/35 mix-blend-multiply"></div>
+        <div class="absolute inset-0 editorial-vignette"></div>
+    </div>
+
+    <!-- TOP NAVIGATION / BRAND HEADER -->
+    <header class="relative z-10 w-full pt-8 sm:pt-10 px-6 flex flex-col items-center justify-center reveal animate-fade-up">
+        <a href="#" class="group flex flex-col items-center gap-2.5 focus:outline-none" aria-label="DJ Jewellery Home">
+            <!-- Minimalist Luxury Monogram Emblem (SVG) -->
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-white/45 flex items-center justify-center bg-white/10 backdrop-blur-sm transition-all duration-500 group-hover:border-white/80 group-hover:bg-white/20">
+                <svg class="w-6 h-6 text-white" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Delicate Diamond Sparkle Accent -->
+                    <path d="M20 4L21.6 8.4L26 10L21.6 11.6L20 16L18.4 11.6L14 10L18.4 8.4L20 4Z" fill="currentColor" fill-opacity="0.85"/>
+                    <!-- Interlocking DJ Serif Monogram -->
+                    <text x="50%" y="29" text-anchor="middle" fill="currentColor" font-family="'Cormorant Garamond', Georgia, serif" font-size="16" font-weight="500" letter-spacing="1.5">DJ</text>
+                </svg>
+            </div>
+            <!-- Brand Wordmark -->
+            <span class="font-sans text-[11px] sm:text-xs tracking-[0.42em] uppercase text-white/95 font-normal pl-[0.42em]">
+                DJ Jewellery
+            </span>
+        </a>
+    </header>
+
+    <!-- CENTERPIECE HERO SECTION -->
+    <main class="relative z-10 flex-1 flex flex-col items-center justify-center px-5 py-8 text-center my-auto">
+        
+        <!-- Micro-Header: STAY TUNED -->
+        <p class="reveal animate-fade-up-delay-1 font-sans text-xs sm:text-sm md:text-[15px] font-normal uppercase tracking-[0.38em] text-white/95 mb-4 sm:mb-6 pl-[0.38em]">
+            Stay Tuned
+        </p>
+
+        <!-- Primary Editorial Lockup: "SOON" + Overlapping Cursive "Coming" -->
+        <div class="reveal animate-fade-up-delay-2 lockup-wrapper my-1 sm:my-2" aria-label="Coming Soon">
+            <h1 class="soon-text text-[5.25rem] sm:text-[7.5rem] md:text-[9.5rem] lg:text-[11rem] text-white uppercase">
+                SOON
+            </h1>
+            <span class="coming-script text-[3.85rem] sm:text-[5.5rem] md:text-[7rem] lg:text-[8.2rem] text-white block pointer-events-none">
+                Coming
+            </span>
+        </div>
+
+        <!-- Subtle Editorial Subtitle -->
+        <p class="reveal animate-fade-up-delay-2 font-serif italic text-lg sm:text-xl md:text-2xl text-white/90 font-light tracking-wide max-w-md mt-4 sm:mt-6 mb-8 sm:mb-10">
+            Fine handcrafted pieces designed to glow with you.
+        </p>
+
+        <!-- VIP Preview Email Capture Form -->
+        <div class="reveal animate-fade-up-delay-3 w-full max-w-md mx-auto">
+            <form id="notifyForm" class="glass-pill rounded-full p-1.5 flex items-center transition-all duration-300" novalidate>
+                <label for="emailInput" class="sr-only">Email address</label>
+                <input 
+                    type="email" 
+                    id="emailInput" 
+                    name="email"
+                    required
+                    placeholder="Enter your email for early access..."
+                    class="w-full bg-transparent text-white placeholder-white/75 text-xs sm:text-sm font-sans font-light px-4 sm:px-5 py-2.5 focus:outline-none"
+                />
+                <button 
+                    type="submit" 
+                    id="submitBtn"
+                    class="shrink-0 bg-white text-[#7A5B43] hover:bg-[#F7F1EB] active:scale-[0.98] font-sans text-[11px] sm:text-xs font-medium uppercase tracking-[0.2em] px-5 sm:px-7 py-3 rounded-full transition-all duration-300 shadow-sm cursor-pointer"
+                >
+                    Notify Me
+                </button>
+            </form>
+
+            <!-- Inline Feedback / Confirmation Message Box (Replaces any browser alert) -->
+            <div id="formFeedback" role="status" aria-live="polite" class="min-h-[28px] mt-3 flex items-center justify-center">
+                <p id="feedbackText" class="font-sans text-xs tracking-wider text-white/95 opacity-0 transition-opacity duration-500"></p>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER: SOCIAL LINKS & COPYRIGHT -->
+    <footer class="relative z-10 w-full pb-7 pt-4 px-6 flex flex-col items-center justify-center gap-4 reveal animate-fade-up-delay-3">
+        <!-- Minimalist Social & Contact Icons -->
+        <div class="flex items-center gap-5">
+            <!-- Instagram -->
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Follow DJ Jewellery on Instagram" class="w-9 h-9 rounded-full border border-white/30 flex items-center justify-center text-white/85 hover:text-white hover:border-white/75 hover:bg-white/10 transition-all duration-300">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                </svg>
+            </a>
+            <!-- Pinterest -->
+            <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" aria-label="Explore DJ Jewellery on Pinterest" class="w-9 h-9 rounded-full border border-white/30 flex items-center justify-center text-white/85 hover:text-white hover:border-white/75 hover:bg-white/10 transition-all duration-300">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M8 20l4-9"></path>
+                    <path d="M10.7 14c.437 1.263 1.43 2 2.55 2c2.071 0 3.75-1.554 3.75-4a5 5 0 1 0-9.7 1.7"></path>
+                </svg>
+            </a>
+            <!-- Email Inquiry -->
+            <a href="mailto:hello@djjewellery.com" aria-label="Email DJ Jewellery" class="w-9 h-9 rounded-full border border-white/30 flex items-center justify-center text-white/85 hover:text-white hover:border-white/75 hover:bg-white/10 transition-all duration-300">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+            </a>
+        </div>
+
+        <!-- Copyright Line -->
+        <p class="font-sans text-[10px] sm:text-[11px] tracking-[0.22em] uppercase text-white/75 text-center">
+            &copy; 2026 DJ Jewellery. All Rights Reserved.
+        </p>
+    </footer>
+
+    <!-- Interactive Script for Email Validation & VIP Confirmation -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('notifyForm');
+            const emailInput = document.getElementById('emailInput');
+            const submitBtn = document.getElementById('submitBtn');
+            const feedbackText = document.getElementById('feedbackText');
+
+            function showFeedback(message, isError = false) {
+                feedbackText.textContent = message;
+                feedbackText.classList.remove('opacity-0');
+                feedbackText.classList.add('opacity-100');
+                
+                if (isError) {
+                    feedbackText.style.color = '#FFF3E6';
+                } else {
+                    feedbackText.style.color = '#FFFFFF';
+                }
+            }
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const emailValue = emailInput.value.trim();
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                if (!emailValue || !emailRegex.test(emailValue)) {
+                    showFeedback('Please enter a valid email address.', true);
+                    emailInput.focus();
+                    return;
+                }
+
+                // Simulate subtle luxury submission state
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Joined';
+                submitBtn.classList.add('opacity-90');
+                emailInput.value = '';
+                emailInput.placeholder = 'Thank you for joining us';
+                emailInput.disabled = true;
+
+                showFeedback("You're on the VIP preview list. We'll be in touch soon.");
+            });
+        });
+    </script>
+</body>
+</html>
